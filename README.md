@@ -90,6 +90,20 @@ sürekli biçimde dönüşüyor:
 
 <p align="center"><img src="figurler/11_fizik_paneli.png" width="900" alt="Türbülans spektrumu, girdaplar, düşme hızı ve yörüngeler"></p>
 
+**7 · Cebimde kar.** Eğitilen ağı ONNX'e çevirip bir Android uygulamasına koydum. Telefon, internet olmadan,
+kendi işlemcisinde yeni kar taneleri yazıyor ve onları 60 fps'de, OpenGL ile aynı türbülanslı Noel gecesine yağdırıyor.
+
+- **Ayarlar:** Sıcaklık, nem ve simetri kaydırıcılarıyla hangi kristalin doğacağını siz seçiyorsunuz.
+- **Üretim süresi:** Hızlı modda bir tane yaklaşık 10 saniye, normal modda 30–50 saniye sürüyor (Exynos 1580).
+- **Kaydetme:** Her yeni tane saydam PNG olarak kaydedilebiliyor.
+
+<p align="center">
+  <img src="medya/telefon_1.jpg" width="440" alt="Telefonda canlı kar yağışı">
+  <img src="medya/telefon_2.jpg" width="440" alt="Telefonda üretilen yeni kar tanesi ve ayarlar">
+</p>
+
+APK [Releases](https://github.com/ef777/kar-tanesi-ai/releases/latest) sayfasında (`KarTanesiYZ.apk`, yalnızca arm64). Kaynak kodu `android/` klasöründe.
+
 ### Dürüst notlar
 
 - **Fiziksel model:** Gravner–Griffeath *mezoskopik* bir modeldir. Gerçek kristal fiziğinin bütününü değil, temel mekanizmasını taşır. Ağ da iki boyutlu, tek kristal şekilleri öğreniyor.
@@ -114,7 +128,13 @@ sürekli biçimde dönüşüyor:
 | `figurler/` | Not defterinin ürettiği tüm şekiller |
 | `medya/` | Videonun sıkıştırılmış önizlemesi ve GIF |
 | `metrikler.json` | Sınav sonuçları |
-| **Releases** | Tam kalite video, EMA model ağırlıkları, eğitim kontrol noktası, 11 324 kristallik veri seti, tüm çıktıların zip'i |
+| `android/` | Telefon uygulaması (Java, OpenGL ES 3, ONNX Runtime) |
+| `araclar/` | Modeli telefona çeviren betikler (`v2_cevir.py`, `onnx_cevir.py`) ve Noel sahnesi + müzik sentezi (`noel.py`) |
+| **Releases** | Tam kalite video, EMA model ağırlıkları, eğitim kontrol noktası, 11 324 kristallik veri seti, tüm çıktıların zip'i, Android APK |
+
+**Uygulamayı derlemek:** Önce `kar_net.onnx` dosyasını üretip `android/app/src/main/assets/` içine koyun:
+`python araclar/v2_cevir.py kar_tanesi_ema.pt veri_seti_v2.pt cikti/`. 88 MB olduğu için depoda yok.
+Sonra JDK 17, Android SDK 36 ve Gradle 8.13 ile `android/` içinde `gradle assembleRelease` çalıştırın.
 
 ### Kullanılan araçlar ve kaynaklar
 
@@ -189,6 +209,19 @@ famous diagram: fern dendrites at −15 °C and high humidity, hexagonal plates 
 - **Motion:** fluttering, rotating flakes.
 - **Rendering:** ice shading, depth of field, motion blur and a Christmas night drawn entirely in code.
 - **Music:** the public-domain *Jingle Bells* (1857) melody, with bells and sleigh bells, is synthesized numerically. No recording was used.
+
+**7 · Snow in my pocket.** I converted the trained network to ONNX and put it in an Android app. With no internet, the
+phone writes new snowflakes on its own CPU and lets them fall at 60 fps, with OpenGL, into the same turbulent Christmas night.
+
+- **Settings:** temperature, humidity and symmetry sliders choose which crystal is born.
+- **Generation time:** about 10 s per flake in fast mode and 30–50 s in normal mode (Exynos 1580).
+- **Saving:** every new flake can be saved as a transparent PNG.
+
+The APK is on the [Releases](https://github.com/ef777/kar-tanesi-ai/releases/latest) page (`KarTanesiYZ.apk`, arm64 only), and the source is in `android/`.
+To build it yourself:
+
+1. Generate `kar_net.onnx` with `araclar/v2_cevir.py` and put it into `android/app/src/main/assets/`.
+2. Run `gradle assembleRelease` inside `android/` (JDK 17, Android SDK 36, Gradle 8.13).
 
 ### Honest notes
 
